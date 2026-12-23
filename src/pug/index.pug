@@ -1,102 +1,102 @@
+-
+  const now = [
+    { title: "Software Engineer", org: "Lion5 GmbH", years: "2026–" },
+    { title: "Founding Member & Board Secretary", org: "AUB Deutschland e.V.", href: "https://a-u-b.org/", years: "2025–" },
+  ]
+  const previously = [
+    { title: "Interim Managing Director", org: "UniShop Bamberg", years: "2025–26" },
+    { title: "Web Developer", org: "LivingLogic AG", years: "2024–26" },
+    { title: "Director of IT & President", note: "honorary member since 2025", org: "Feki.de e.V.", href: "https://feki.de/", years: "2021–26" },
+    { title: "M.Sc. Applied Computer Science, with distinction", org: "Uni Bamberg", href: "https://www.uni-bamberg.de/", years: "2023–26" },
+    { title: "Filmmaker & Developer", org: "Arbeitskreis Video", href: "https://arbeitskreis.video/", years: "2014–25" },
+    { title: "Student Teaching Assistant", org: "Uni Bamberg", href: "https://www.uni-bamberg.de/", years: "2020–24" },
+    { title: "B.Sc. Applied Computer Science", org: "Uni Bamberg", href: "https://www.uni-bamberg.de/", years: "2019–23" },
+  ]
+  const projects = [
+    {
+      name: "bambase.de",
+      tags: ["astro", "typescript", "prisma", "postgres"],
+      text: "An open-source campus portal for students at the University of Bamberg, and the successor to the Feki.de student portal. It brings together an events calendar, a job board, Mensa menus, an interactive campus map and a student group directory.",
+      links: [
+        { label: "live", href: "https://bambase.de/" },
+        { label: "github", href: "https://github.com/layaxx/bambase/" },
+      ],
+    },
+    {
+      name: "dashboard",
+      tags: ["next.js", "blitz", "prisma", "postgres"],
+      text: "A self-hosted RSS reader and dashboard, with read lists, read/unread tracking and feed-loading statistics, plus an alternative frontend for the University of Bamberg's lecture directory (UnivIS).",
+      links: [
+        { label: "github", href: "https://github.com/layaxx/dashboard/" },
+        { label: "demo", href: "https://dash-demo.yl1.eu/" },
+      ],
+    },
+    {
+      name: "unishop-inventory",
+      tags: ["next.js", "latex", "postgres"],
+      text: "Inventory management for UniShop Bamberg, with automated PDF reports for real-time inventory tracking.",
+      links: [{ label: "github", href: "https://github.com/layaxx/unishop-inventory/" }],
+    },
+    {
+      name: "masters-thesis",
+      tags: ["python", "pytorch", "transformers", "regular languages"],
+      text: "“Automatic Induction of Regular Constraints for a Task-General Relation Extraction System”. Automatically inducing global constraints that keep sequence-model output structurally correct.",
+      links: [{ label: "github", href: "https://github.com/layaxx/masters-thesis/" }],
+    },
+  ]
+
+mixin roles(list, past)
+  ul.roles(class=past ? "past" : undefined)
+    each r in list
+      li
+        span.role
+          | #{r.title}
+          if r.note
+            span.note= r.note
+        span.at
+          | @#{" "}
+          if r.href
+            a(href=r.href target="_blank" rel="noreferrer")= r.org
+          else
+            | #{r.org}
+        span.yr= r.years
+
 doctype html
-html(lang='en')
-    include include/header.pug
-        title Yannick Lang - Homepage
+html(lang="en")
+  include include/header.pug
+    title Yannick Lang
 
-    body
-        .list
-            img.logo(src='/assets/img/portrait.jpg' alt='Yannick') 
-            
-            .name
-                img(src='/assets/img/logo.svg' alt='logo')
-                h1 Yannick Lang
-            
-            h2 About Me
+  body
+    main.wrap
+      header.intro
+        h1
+          span.gradient Yannick Lang
+        p.sub software engineer · filmmaker · photographer — bamberg, de
 
-            section 
-                span Computer Science student (MSc Applied Computer Science) & former tutor 
-                span @ 
-                    a(href='https://www.uni-bamberg.de/' target="_blank" aria-label="Uni Bamberg" title="Uni Bamberg" rel="noreferrer") University of Bamberg 
+      hr
 
-            section 
-                span Director of IT, Coordinator of Photography & former President 
-                span @ 
-                    a(href='https://feki.de/' target="_blank" aria-label="Feki.de" title="Feki.de" rel="noreferrer") Feki.de e.V.
+      section(aria-labelledby="now")
+        h2#now Now
+        +roles(now, false)
 
-            section 
-                span Filmmaker & Developer 
-                span @ 
-                    a(href='https://arbeitskreis.video/' target="_blank" aria-label="AK Video" title="AK Video" rel="noreferrer") Arbeitskreis Video
+      section(aria-labelledby="previously")
+        h2#previously Previously
+        +roles(previously, true)
 
-            section
-                span Founding Member, Records Clerk & Developer
-                span @ 
-                    a(href='https://a-u-b.org/' target="_blank" aria-label="AUB Deutschland" title="AUB Deutschland" rel="noreferrer") AUB Deutschland e.V.
+      hr
 
-            h2 CV 
+      section(aria-labelledby="projects")
+        h2#projects Projects
+        each p in projects
+          article.project
+            .project-head
+              h3= p.name
+              span.tags= p.tags.join(" · ")
+            p= p.text
+            .links
+              each l in p.links
+                a(href=l.href target="_blank" rel="noreferrer") #{l.label} ↗
 
-            p My current CV (as of February 2026) is available 
-                a(href='https://github.com/layaxx/cv/releases/download/2026-02-11/cv-english.pdf' target='_blank' rel='noreferrer') here (PDF, english)
-                |  or 
-                a(href='https://github.com/layaxx/cv/releases/download/2026-02-11/cv-german.pdf' target='_blank' rel='noreferrer') here (PDF, german).
+      hr
 
-            h2 Selected Projects
-
-            section.project#first-project
-                .project-head
-                    .title 
-                        a(href='https://new.feki.de/' target='_blank' rel='noreferrer') new.feki.de
-                    .tags 
-                        span.tag Next.js
-                        span.tag React
-                        span.tag Typescript
-                        span.tag Strapi CMS
-
-                p  – The new website of Feki.de e.V., built with Next.js, React and Typescript, using Strapi as a headless CMS. Includes a custom event calendar, job market and various interactive elements.
-
-            section.project 
-                .project-head
-                    .title RSS Feed Aggregator (Dashboard)
-                    .tags 
-                        span.tag Next.js
-                        span.tag Tailwind CSS
-                        span.tag PostgreSQL
-
-                p  – The website of the Arbeitskreis Video at the University of Bamberg, built with HTML, SCSS and JavaScript. Features a custom video gallery and event calendar.
-
-                .links 
-                    a(href="https://github.com/layaxx/dashboard/" target='_blank' rel='noreferrer') GitHub      
-                    a(href="https://demo.dash.y-lang.eu/" target='_blank' rel='noreferrer') Demo
-
-            section.project 
-                .project-head
-                    .title Inventory Management System for UniShop Bamberg
-                    .tags 
-                        span.tag Next.js
-                        span.tag LaTeX
-                        span.tag PostgreSQL
-
-                p  – Developed during my tenure as lead at the University of Bamberg’s official merchandise shop; features automated PDF report generation for real-time inventory tracking.
-
-                .links 
-                    a(href="https://github.com/layaxx/unishop-inventory/" target='_blank' rel='noreferrer') GitHub
-
-
-            section.project 
-                .project-head
-                    .title Master's Thesis: "Design and Implementation of a Framework for Automated Video Analysis and Indexing"
-                    .tags 
-                        span.tag Python
-                        span.tag pytorch
-                        span.tag Transformer Models 
-                        span.tag Regular Languages
-
-                p  – Development of a system for the automatic induction of global constraints to enforce structural correctness in sequence models.
-
-                .links 
-                    a(href="https://github.com/layaxx/masters-thesis/" target='_blank' rel='noreferrer') GitHub
-
-
-        
-        include include/footer.pug
-        
+      include include/footer.pug

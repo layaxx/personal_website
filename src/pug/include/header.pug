@@ -2,7 +2,8 @@ head
        meta(charset='utf-8')
        meta(name='viewport' content='width=device-width, initial-scale=1,shrink-to-fit=no')
        meta(name='author', content='Yannick Lang')
-       meta(name='description', content='Yannick Lang - Developer, Filmmaker & Photographer from Bavaria, Germany')
+       meta(name='description', content='Yannick Lang - Software Engineer, Filmmaker & Photographer from Bamberg, Germany')
+       meta(name='color-scheme', content='light dark')
        meta(name='keywords', content='Yannick, Lang, M&uuml;nchberg, Bamberg, Franken, Development, Computer Science, photography, filmmaking, filme, videos, Fotograf, Informatik, akvideo, Feki.de')
        
        //- Favicons
@@ -14,7 +15,9 @@ head
        <link rel="shortcut icon" href="/assets/img/favicon/favicon.ico">
        <meta name="msapplication-TileColor" content="#da532c">
        <meta name="msapplication-config" content="/assets/img/favicon/browserconfig.xml">
-       <meta name="theme-color" content="#ffffff">
+       meta(name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)")
+       meta(name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)")
 
-       //- Stylesheet
+       //- Fonts & stylesheet
+       link(rel="preload" href="/assets/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin)
        link(rel="stylesheet" href="/css/styles.css")
