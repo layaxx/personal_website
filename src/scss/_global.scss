@@ -104,11 +104,6 @@ hr {
   border-radius: 4px;
   object-fit: cover;
   box-shadow: 0 0 0 1px var(--rule);
-
-  @media (max-width: 560px) {
-    width: 54px;
-    height: 72px;
-  }
 }
 
 h1 {
@@ -116,6 +111,10 @@ h1 {
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.2;
+
+  @media (max-width: 560px) {
+    font-size: 1.75rem;
+  }
 }
 
 .gradient {
@@ -128,6 +127,19 @@ h1 {
 .sub {
   color: var(--muted);
   margin-top: 0.4rem;
+
+  // On phones, one line per part instead of arbitrary wrapping
+  @media (max-width: 560px) {
+    font-size: 0.8125rem;
+
+    .line {
+      display: block;
+    }
+
+    .sep {
+      display: none;
+    }
+  }
 }
 
 // Section headings
