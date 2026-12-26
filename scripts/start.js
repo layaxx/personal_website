@@ -1,4 +1,4 @@
-const concurrently = require('concurrently');
+const { concurrently } = require('concurrently');
 
 concurrently([
     { command: 'node scripts/sb-watch.js', name: 'SB_WATCH', prefixColor: 'bgBlue.bold' },
@@ -9,7 +9,7 @@ concurrently([
     }
 ], {
     prefix: 'name',
-    killOthers: ['failure', 'success'],
+    killOthersOn: ['failure', 'success'],
 }).result.then(success, failure);
 
 function success() {

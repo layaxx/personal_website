@@ -7,16 +7,18 @@ const postcss = require("postcss")
 const sass = require("sass")
 const sh = require("shelljs")
 
-const stylesPath = "../src/scss/styles.scss"
+const stylesPath = path.resolve(
+  path.dirname(__filename),
+  "../src/scss/styles.scss"
+)
 const destPath = path.resolve(
   path.dirname(__filename),
   "../dist/css/styles.css"
 )
 
 module.exports = function renderSCSS() {
-  const results = sass.renderSync({
-    data: entryPoint,
-    includePaths: [path.resolve(path.dirname(__filename), "../node_modules")],
+  const results = sass.compile(stylesPath, {
+    loadPaths: [path.resolve(path.dirname(__filename), "../node_modules")],
   })
 
   const destPathDirname = path.dirname(destPath)
@@ -33,5 +35,3 @@ module.exports = function renderSCSS() {
       fs.writeFileSync(destPath, result.css.toString())
     })
 }
-
-const entryPoint = `@use "${stylesPath}"`

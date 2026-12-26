@@ -3,7 +3,7 @@ const fs = require("fs")
 const path = require("path")
 const sh = require("shelljs")
 const { execFile } = require("child_process")
-const cwebp = require("cwebp-bin")
+const { default: cwebp } = require("cwebp-bin")
 
 module.exports = function renderAssets() {
   const sourcePath = path.resolve(path.dirname(__filename), "../src/assets")
