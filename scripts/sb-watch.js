@@ -1,14 +1,13 @@
 "use strict"
 
-const _ = require("lodash")
-const chokidar = require("chokidar")
+const { watch } = require("chokidar")
 const upath = require("upath")
 const renderAssets = require("./render-assets")
 const renderPug = require("./render-pug")
 const renderScripts = require("./render-scripts")
 const renderSCSS = require("./render-scss")
 
-const watcher = chokidar.watch("src", {
+const watcher = watch("src", {
   persistent: true,
 })
 
@@ -90,9 +89,9 @@ function _handlePug(filePath, watchEvent) {
 
 function _renderAllPug() {
   console.log("### INFO: Rendering All")
-  _.each(allPugFiles, (value, filePath) => {
+  for (const filePath of Object.keys(allPugFiles)) {
     renderPug(filePath)
-  })
+  }
 }
 
 function _handleSCSS() {

@@ -3,7 +3,7 @@ const fs = require("fs")
 const path = require("path")
 const sh = require("shelljs")
 const { execFile } = require("child_process")
-const cwebp = require("cwebp-bin")
+const { default: cwebp } = require("cwebp-bin")
 
 module.exports = function renderAssets() {
   const sourcePath = path.resolve(path.dirname(__filename), "../src/assets")
@@ -16,7 +16,8 @@ module.exports = function renderAssets() {
 
 function convertToWebP(dirPath) {
   if (
-    !path.resolve(dirPath).isDirectory ||
+    !fs.existsSync(dirPath) ||
+    !fs.statSync(dirPath).isDirectory() ||
     path.resolve(dirPath).endsWith("favicon")
   ) {
     return
@@ -25,6 +26,7 @@ function convertToWebP(dirPath) {
   try {
     // Get the files as an array
     const files = fs.readdirSync(dirPath)
+    const webpNames = new Set()
 
     for (const file of files) {
       const filePath = path.join(dirPath, file)
@@ -35,14 +37,20 @@ function convertToWebP(dirPath) {
           file.endsWith(".jpg") ||
           file.endsWith(".png"))
       ) {
-        var newFileName = file.split(".")[0]
-        newFileName += ".webp"
+        const newFileName = path.parse(file).name + ".webp"
+        if (webpNames.has(newFileName)) {
+          console.warn(
+            `### WARN: skipping ${filePath}: ${newFileName} is already made from another image`
+          )
+          continue
+        }
+        webpNames.add(newFileName)
         execFile(
           cwebp,
           [filePath, "-o", path.join(dirPath, newFileName)],
           (err) => {
             if (err) {
-              throw err
+              console.error(`Failed to convert ${filePath} to WebP`, err)
             }
           }
         )

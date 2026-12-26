@@ -1,11 +1,17 @@
 const fs = require("fs")
 const path = require("path")
-var minify = require("minify")
+const { minify } = require("minify")
 
 const options = {
   html: {
     removeAttributeQuotes: false,
     removeOptionalTags: false,
+  },
+  // minify 13+ defaults to lightningcss, which rewrites media queries to the
+  // range syntax (width<=560px) that Safari only supports from 16.4.
+  css: {
+    type: "clean-css",
+    "clean-css": { compatibility: "*" },
   },
 }
 
